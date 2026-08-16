@@ -155,10 +155,11 @@ import questionBankList from '../views/module/questionBank/index.vue'
 import trackMapList from '../views/module/trackMap/index.vue'
 
 import KnowledgeDefault from '../views/knowledge/index.vue'
-import CommonSenseCate from '../views/commonSense/cate/index.vue'
-import CommonSense from '../views/commonSense/list/index1.vue'
+// import CommonSenseCate from '../views/commonSense/cate/index.vue'
+import CommonSense from '../views/commonSense/cate/index.vue'
 import Location from '../views/location/index.vue'
 import Pattern from '../views/pattern/index.vue'
+import Iconfont from '../views/iconfont/index.vue'
 
 
 import KnowledgeList from '../views/module/knowledge/index.vue'
@@ -385,11 +386,12 @@ const arrss: any = {
   modelList,
   questionBankList,
   trackMapList,
-  CommonSenseCate,
+  // CommonSenseCate,
   Huodong,
   CommonSense,
   Location,
   Pattern,
+  Iconfont,
 //   SettingChannel,
   Vote,
   VoteList,

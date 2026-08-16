@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 286184 */
-  src: url('iconfont.woff2?t=1726242056624') format('woff2'),
-       url('iconfont.woff?t=1726242056624') format('woff'),
-       url('iconfont.ttf?t=1726242056624') format('truetype');
+  src: url('iconfont.woff2?t=1782442769306') format('woff2'),
+       url('iconfont.woff?t=1782442769306') format('woff'),
+       url('iconfont.ttf?t=1782442769306') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,202 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-weight:before {
+  content: "\e6df";
+}
+
+.icon-target:before {
+  content: "\e7fc";
+}
+
+.icon-pushpin:before {
+  content: "\e7e3";
+}
+
+.icon-todolist:before {
+  content: "\e6dd";
+}
+
+.icon-eye-open:before {
+  content: "\e71b";
+}
+
+.icon-eye-close:before {
+  content: "\e7e9";
+}
+
+.icon-password:before {
+  content: "\e6dc";
+}
+
+.icon-todo:before {
+  content: "\e6db";
+}
+
+.icon-zu:before {
+  content: "\e6d9";
+}
+
+.icon-find:before {
+  content: "\e6d8";
+}
+
+.icon-add1:before {
+  content: "\e6d6";
+}
+
+.icon-error-1:before {
+  content: "\e767";
+}
+
+.icon-checkin:before {
+  content: "\e763";
+}
+
+.icon-manage:before {
+  content: "\e6d5";
+}
+
+.icon-join:before {
+  content: "\e6d3";
+}
+
+.icon-rock_climbing:before {
+  content: "\e6bf";
+}
+
+.icon-hiking:before {
+  content: "\e6c0";
+}
+
+.icon-roller_skating:before {
+  content: "\e6c1";
+}
+
+.icon-reading:before {
+  content: "\e725";
+}
+
+.icon-yoga:before {
+  content: "\e6c2";
+}
+
+.icon-menu-diet:before {
+  content: "\e6c3";
+}
+
+.icon-english-input:before {
+  content: "\e785";
+}
+
+.icon-drawing:before {
+  content: "\e6c4";
+}
+
+.icon-writing:before {
+  content: "\e875";
+}
+
+.icon-swimming:before {
+  content: "\e6cb";
+}
+
+.icon-volleyball:before {
+  content: "\f021";
+}
+
+.icon-boiling_water:before {
+  content: "\e6ce";
+}
+
+.icon-workout:before {
+  content: "\e6cf";
+}
+
+.icon-martial_arts:before {
+  content: "\e7bf";
+}
+
+.icon-dance:before {
+  content: "\e6d0";
+}
+
+.icon-skateboarding:before {
+  content: "\e9e5";
+}
+
+.icon-pashan1:before {
+  content: "\e6d2";
+}
+
+.icon-music1:before {
+  content: "\ea2b";
+}
+
+.icon-table-tennis:before {
+  content: "\e841";
+}
+
+.icon-tv:before {
+  content: "\e6b2";
+}
+
+.icon-running:before {
+  content: "\e6b5";
+}
+
+.icon-movie:before {
+  content: "\e6b6";
+}
+
+.icon-tennis:before {
+  content: "\e8de";
+}
+
+.icon-walking:before {
+  content: "\f150";
+}
+
+.icon-billiards:before {
+  content: "\e6b8";
+}
+
+.icon-football:before {
+  content: "\e771";
+}
+
+.icon-badminton:before {
+  content: "\e6bb";
+}
+
+.icon-coding:before {
+  content: "\e6bc";
+}
+
+.icon-game:before {
+  content: "\ea45";
+}
+
+.icon-study:before {
+  content: "\e6bd";
+}
+
+.icon-work:before {
+  content: "\e6be";
+}
+
+.icon-jump-rope:before {
+  content: "\f873";
+}
+
+.icon-cycling:before {
+  content: "\ede3";
+}
+
+.icon-schedule1:before {
+  content: "\e74f";
 }
 
 .icon-chat:before {

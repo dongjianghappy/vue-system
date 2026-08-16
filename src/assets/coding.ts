@@ -501,6 +501,7 @@ const codings: any = {
   },
   effects: 'U0690002',
   energy: 'U0540002',
+  iconfont: 'U0580005',
   user: {
     list: 'U0700000',
     banuser: 'U0700001',
@@ -545,7 +546,13 @@ const codings: any = {
     schedule: {
       cate: 'U0700032',
       list: 'U0700033',
-      config: 'U0700051'
+      config: 'U0700051',
+      content: 'U0700055',
+      setting: "U0700057",
+      kind: 'U0700047',
+      management: 'U0710000',
+      target: 'U0710001',
+      motivation: 'U0710002'
     },
     privilege: 'U0700043',
     energy: 'U0700045'

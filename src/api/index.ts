@@ -961,6 +961,18 @@ const features_api:any =  {
   insertTag (params: any) {
     return http.request('channel', 'insertTag', 'post', params)
   }, 
+  getScheduleFormConfig (params: any) {
+    return http.request('vue', 'getScheduleFormConfig', 'post', params)
+  }, 
+  getFormList (params: any) {
+    return http.request('common', 'getFormList', 'post', params)
+  },   
+  getScheduleTarget (params: any) {
+    return http.request('vue', 'getScheduleTarget', 'post', params)
+  },  
+  systemScheduleList (params: any) {
+    return http.request('vue', 'systemScheduleList', 'post', params)
+  },     
 }
 
 export default {

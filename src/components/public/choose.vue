@@ -105,7 +105,7 @@ function init(param: any = {}) {
       ...params
     }
   }).then(res => {
-    dataList.value = res.result || {}
+    dataList.value = res.result || []
   })
 }
 

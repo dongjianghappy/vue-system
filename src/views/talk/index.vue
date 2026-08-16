@@ -43,6 +43,9 @@
   <div style="padding-left: 8px;">
     <div class="module-wrap">
       <div class="module-head">
+        <span @click="handleClick">日程管理</span>        
+      </div>
+      <div class="module-head">
         设置
         <v-switch :data="{ item: {}, field: 'status', coding: 'O0000' }" className="right" :auth="auth" />
       </div>
@@ -76,7 +79,8 @@ import {
   computed,
   ref,
   useStore,
-  codings
+  codings,
+  useRouter
 } from '@/utils'
 import {
   ChartLine
@@ -85,6 +89,7 @@ import UserSetting from '@/components/packages/setting/userSetting1.vue'
 import HighQualityUser from '@/components/packages/setting/highQualityUser.vue'
 
     const store = useStore();
+    const router = useRouter()
     const coding = codings
     const user: any = computed(() => store.getters['basic/userDefault'].user || {});
     const hours: any = computed(() => {
@@ -121,6 +126,10 @@ import HighQualityUser from '@/components/packages/setting/highQualityUser.vue'
         }
       }
     });
+
+    function handleClick(){
+      router.push(`/admin/talk/schedule`)
+    }
 
     // 初始化
     function init() {

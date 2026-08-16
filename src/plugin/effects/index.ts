@@ -17,10 +17,10 @@ const install = (Vue:any) => {
     },
     galaxy: {
       js: [
-        'http://www.yunxi10.com/code/11327/js/script.js'
+        'https://www.yunxi10.com/code/11327/js/script.js'
       ],
       css: [
-        'http://www.yunxi10.com/code/11327/css/style.css'
+        'https://www.yunxi10.com/code/11327/css/style.css'
       ],
       style: "#particle-canvas{background: none !important; z-index: -1 !important; position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100001;}",
       attr: 'id',

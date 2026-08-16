@@ -14,7 +14,7 @@
       <div style="flex: 1">
         <div class="mb15">
           {{item.title}}
-          {{item.start_date}} - {{item.end_date}}
+          {{item.festival_date}}
         </div>
         <div>
           <span class="mr5 font12 cl-666" v-html="item.content"></span>

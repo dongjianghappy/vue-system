@@ -16,7 +16,7 @@
         {{item.description}}
       </td>
       <td>
-        <v-switch :data="{ item, field: 'status', coding: data.coding }" :auth="true" />
+        <v-switch :data="{ item, field: 'status', coding: data.coding.cate }" :auth="true" />
       </td>
       <td>
         {{item.complete === '0' ? '已完成' : '进行中' }}        

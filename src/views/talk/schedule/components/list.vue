@@ -1,34 +1,21 @@
 <template>
 <div>
-  <table class="table-striped table-hover col-left-23">
+  <table class="table-striped table-hover col-left-1">
     <tr class="th">
-      <td class="col-md-1">名称</td>
-      <td class="col-md-4">描述</td>
-      <td class="col-md-2">能量</td>
-      <td class="col-md-2">同步到动态</td>
+      <td class="col-md-9">名称</td>
       <td class="col-md-1">状态</td>
       <td class="col-md-2">操作</td>
     </tr>
     <tr v-for="(item, index) in dataList" :key="index" :index="index">
       <td>
-        {{item.emoji}}
         {{item.name}}
       </td>
       <td>
-        {{item.description}}
+        <v-switch :data="{ item, field: 'status', coding: data.coding.kind }" :auth="true" />
       </td>
       <td>
-        {{item.energy_name || '-'}}
-      </td>
-      <td>
-        {{item.sync === '1' ? '是' : '否'}}
-      </td>
-      <td>
-        <v-switch :data="{ item, field: 'status', coding: data.coding }" :auth="true" />
-      </td>
-      <td>
-        <Kind :data="{ fid: item.id, coding: data.coding }" />
-        <Detail action="edit" :data="{ id: item.id, coding: data.coding }" :render="render" />
+        <List3 :data="{ ...item, fid: item.id, coding: data.coding }" />
+        <!-- <Detail action="edit" :data="{ id: item.id, coding: data.coding }" :render="render" /> -->
       </td>
 
     </tr>
@@ -41,7 +28,7 @@ import {
   defineProps,
 } from '@/utils'
 import Detail from './detail.vue'
-import Kind from './kind.vue'
+import List3 from './list3.vue'
   const props: any = defineProps({
     dataList: {
       type: Object,

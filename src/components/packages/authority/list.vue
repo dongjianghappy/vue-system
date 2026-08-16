@@ -17,10 +17,10 @@
   </template>
 
   <template v-slot:content1>
-    <List2 :dataList="dataList.list" :data="data" :type="type" :channel_id="channel_id" index="0" :render="render" />
+    <List2 :dataList="dataList.list" :data="data" :type="type" :channel_id="channel_id" :channel="channel" index="0" :render="render" />
   </template>
   <template v-slot:content2>
-    <List2 :dataList="dataList.list" :data="data" :type="type" :channel_id="channel_id" index="1" :render="render" />
+    <List2 :dataList="dataList.list" :data="data" :type="type" :channel_id="channel_id" :channel="channel" index="1" :render="render" />
   </template>
   <template v-slot:content3>
     <List2 :dataList="dataList.list" :data="data" :type="type" :channel_id="channel_id" index="2" :render="render" />
@@ -45,6 +45,12 @@ export default defineComponent({
       type: Object,
       default: () => {
         return {}
+      }
+    },
+    channel:{
+      type: Object,
+      default: () => {
+        return []
       }
     },
     channel_id: {

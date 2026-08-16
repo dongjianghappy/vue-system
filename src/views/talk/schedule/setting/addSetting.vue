@@ -2,7 +2,7 @@
 <v-button v-model:show="isShow" :disabled="true">
   设置
 </v-button>
-<v-drawer ref="drawer" v-model:show="isShow" :action="action" title="设置" :style="{width: '350'}" :data="data" :param="detail" :submit="submit">
+<v-drawer ref="drawer" v-model:show="isShow" :action="action" title="设置" :style="{width: '350'}" :data="{...data, coding: data.coding.config}" :param="detail" :submit="submit">
   <template v-slot:content v-if="isShow">
     <audio ref="show_video" :src="fileInfo.fileUrl || detail.file" type="video/mp4">
     </audio>
@@ -24,7 +24,7 @@
       </li>
       <li class="li">
         <span class="label">表单类型</span>
-        <v-select :enums="[{value: 'input', name: '文本框'}, {value: 'textare', name: '文本域'}, {value: 'radio', name: '单选框'}, {value: 'checkbox', name: '复选框'}, {value: 'select', name: '下拉框'}, {value: 'switch', name: '开关'}, {value: 'time', name: '时间'}, {value: 'date', name: '日期'}, {value: 'datetime', name: '日期时间'}, {value: 'location', name: '地点'}]" v-model:value="detail.text_type" :defaultValue="detail.text_type = detail.text_type ? detail.text_type : 'select'" />
+        <v-select :enums="[{value: 'input', name: '文本框'}, {value: 'textarea', name: '文本域'}, {value: 'radio', name: '单选框'}, {value: 'checkbox', name: '复选框'}, {value: 'select', name: '下拉框'}, {value: 'switch', name: '开关'}, {value: 'time', name: '时间'}, {value: 'date', name: '日期'}, {value: 'datetime', name: '日期时间'}, {value: 'location', name: '地点'}]" v-model:value="detail.text_type" :defaultValue="detail.text_type = detail.text_type ? detail.text_type : 'select'" />
       </li>
       <li class="li" v-if="detail.text_type ==='select'">
         <span class="label"></span>
@@ -46,12 +46,16 @@
         <v-radio label="是" name="required" value="1" v-model:checked="detail.required" />
         <v-radio label="否" name="required" value="0" v-model:checked="detail.required" />
       </li>
+      <li class="li">
+        <span class="label">分类标签</span>
+        <v-select :enums='kindList' v-model:value="detail.fid" :defaultValue="detail.fid = detail.fid ? detail.fid : 'select'" />
+      </li>
     </ul>
   </template>
 </v-drawer>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import {
   defineComponent,
   ref,
@@ -62,12 +66,8 @@ import EnumList from './enum.vue'
 import {
   tabsSetting
 } from '@/assets/const'
-export default defineComponent({
-  name: 'v-Search',
-  components: {
-    EnumList
-  },
-  props: {
+
+  const props: any = defineProps({
     action: {
       type: String,
       default: "add"
@@ -84,8 +84,7 @@ export default defineComponent({
         return 'Default function'
       }
     }
-  },
-  setup(props, context) {
+  })
     const store = useStore()
     const isShow: any = ref(false)
     const drawer: any = ref(null)
@@ -94,12 +93,14 @@ export default defineComponent({
     const detail: any = ref({})
     const show_video: any = ref(null)
     const isplay: any = ref(false)
+    const kindList: any = ref([])
 
     // 监听
     watch([isShow], async (newValues, prevValues) => {
       if (isShow.value) {
         fileInfo.value = {}
         detail.value = await drawer.value.init()
+        getKindList()
         if(!detail.value.enums){
           detail.value.enums = []
         }else{
@@ -125,6 +126,22 @@ export default defineComponent({
       } else {
         show_video.value.pause()
       }
+    }
+
+    function getKindList(){
+      store.dispatch('common/Fetch', {
+        data: {
+          coding: props.data.coding.kind,
+        }
+      }).then((res) => {
+        kindList.value = []
+         res.result.map((item: any) => {
+          kindList.value.push({
+            name: item.name,
+            value: item.id
+          })
+         })
+      })
     }
 
     function handleChange(e: any, param: any) {
@@ -165,7 +182,7 @@ export default defineComponent({
       store.dispatch('common/Fetch', {
         api: props.action !== "add" ? 'update' : "insert",
         data: {
-          coding: props.data.coding,
+          coding: props.data.coding.config,
           ...param
         }
       }).then(() => {
@@ -173,20 +190,4 @@ export default defineComponent({
         isShow.value = false
       })
     }
-
-    return {
-      isShow,
-      tabsSetting,
-      detail,
-      drawer,
-      handleChange,
-      submit,
-      upload,
-      fileInfo,
-      show_video,
-      onPlay,
-      isplay
-    }
-  }
-})
 </script>

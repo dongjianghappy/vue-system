@@ -35,6 +35,17 @@
         </div>
       </li>
       <li class="li">
+        <span class="label">提示方式</span>
+        <v-radiobutton name="prompt_type" v-model:checked="detail.prompt_type" :enums="[{label: '弹窗', value: 'dialog'}, {label: '窗口', value: 'window'}, {label: '消息', value: 'message'}]" v-model:value="detail.message" />
+      </li>
+      <li class="li">
+        <input v-model="detail.prompt_title" type="text" placeholder="请输入提示标题" class="input-sm input-full" :style="[detail.style]" />
+      </li> 
+      <li class="li">
+        <span class="label">详情地址</span>
+        <input v-model="detail.path" type="text" placeholder="请输入详情地址" class="input-sm input-full" />
+      </li> 
+      <li class="li">
         <span class="label">卡包</span>
         <span class="mr15">{{detail.card_holder_name}}</span>
         <v-choose :data="{item: detail, coding: data.coding.cardholder, condition: {status: 1}}" v-model:checked="detail.card_holder" type="radio" @choose="choose" />
@@ -106,6 +117,9 @@ import {
         card_holder,
         start_time,
         last_time,
+        prompt_type,
+        prompt_title,
+        path,
         status
       } = detail.value
       const param: any = {
@@ -116,6 +130,9 @@ import {
         card_holder,
         start_time,
         last_time,
+        prompt_type,
+        prompt_title,
+        path,
         status
       }
       if (props.action === 'edit') {

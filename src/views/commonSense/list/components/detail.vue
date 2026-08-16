@@ -17,16 +17,30 @@
         <input v-model="detail.title" type="text" placeholder="请输入标题" class="input-sm input-full" :style="[detail.style]" />
       </li>
       <li class="li">
-        <span class="label">日期</span>
-        <div class="flex">
-          <div style="flex: 1">
-            <input v-model="detail.start_date" type="text" placeholder="请输入开始日期" class="input-sm input-150" />
-          </div>
-          <div style="flex: 1">
-            <input v-model="detail.end_date" type="text" placeholder="请输入结束日期" class="input-sm input-150" />
-          </div>
-        </div>
+        <span class="label">日期类型</span>
+        <v-radio label="阳历" name="date_type" value="0" v-model:checked="detail.date_type" />
+        <v-radio label="阴历" name="date_type" value="1" v-model:checked="detail.date_type" />
       </li>
+      <li class="li">
+        <span class="label">日期</span>
+        <input v-model="detail.festival_date" type="text" placeholder="请输入日期" class="input-sm input-150" />
+      </li>
+      <li class="li">
+        <span class="label">提示方式</span>
+        <v-radiobutton name="prompt_type" v-model:checked="detail.prompt_type" :enums="[{label: '弹窗', value: 'dialog'}, {label: '窗口', value: 'window'}, {label: '消息', value: 'message'}]" v-model:value="detail.message" />
+      </li>
+      <li class="li">
+        <input v-model="detail.prompt_title" type="text" placeholder="请输入提示标题" class="input-sm input-full" :style="[detail.style]" />
+      </li>    
+      <li class="li">
+        <span class="label">详情地址</span>
+        <input v-model="detail.path" type="text" placeholder="请输入详情地址" class="input-sm input-full" />
+      </li> 
+      <li class="li">
+        <span class="label">主题绑定</span>
+        <span class="mr15">{{detail.theme_name}}</span>
+        <v-choose :data="{item: detail, coding: theme}" v-model:checked="detail.theme" type="radio" @choose="choose" />
+      </li> 
       <li class="li">
         <span class="label">tag标签</span>
         <v-tag v-model:tags="detail.tag" />
@@ -53,10 +67,12 @@ import {
   ref,
   useStore,
   watch,
-  useProps
+  useProps,
+  codings
 } from '@/utils'
 const props: any = defineProps(useProps)
     const store = useStore()
+    const theme: any = codings.user.theme
     const isShow: any = ref(false)
     const drawer: any = ref(null)
     const upload: any = ref(null);
@@ -75,6 +91,14 @@ const props: any = defineProps(useProps)
       }
     })
 
+    function choose(param: any) {
+      const {
+        data
+      } = param
+      detail.value.theme = data.id
+      detail.value.theme_name = data.name
+    }
+
     // 监听图片上传
     function image(a: any) {
       img.value = a
@@ -87,7 +111,12 @@ const props: any = defineProps(useProps)
         title,
         markdown,
         tag,
-        start_date,
+        prompt_type,
+        prompt_title,
+        path,
+        theme,
+        date_type,
+        festival_date,
         end_date,
         checked
       } = detail.value
@@ -98,7 +127,12 @@ const props: any = defineProps(useProps)
         content: markdown ? marked.parse(markdown) : "",
         markdown,
         tag: tag ? tag.join(',') : "",
-        start_date,
+        prompt_type,
+        prompt_title,
+        path,
+        theme,
+        date_type,
+        festival_date,
         end_date,
         checked,
         img: img.value

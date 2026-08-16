@@ -6,7 +6,7 @@
   <template v-slot:content v-if="isShow">
     <ul class="form-wrap-box">
       <li class="li">
-        <span class="label">频道</span>
+        <span class="label">频道111</span>
         <v-select :enums="channel" v-model:value="detail.channel_id" :defaultValue="detail.channel_id = detail.channel_id ? detail.channel_id : '1'" />
       </li>
       <li class="li">

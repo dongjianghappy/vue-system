@@ -32,7 +32,7 @@
           <a id="sendprivateletter"
              data-uid="754076"
              data-nickname="√"
-             data-photos="http://www.yunxi10.com//user/754076/photos/754076.png">私信</a>
+             data-photos="https://www.yunxi10.com//user/754076/photos/754076.png">私信</a>
           <a class="concern"
              @click="concern"
              v-html="userInfo.concernstatus"></a>

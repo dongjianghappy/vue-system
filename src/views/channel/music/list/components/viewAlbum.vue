@@ -13,7 +13,7 @@
           <div class="mb15 subinfo"><span class="mr15">歌手: {{detail.singer}}</span><span>发布时间: {{detail.times}}</span></div>
           <div>介绍： {{detail.description}}</div>
         </div>
-        <!-- <div class="blogmenu"><a id="sendprivateletter" data-uid="754076" data-nickname="√" data-photos="http://www.yunxi10.com//user/754076/photos/754076.png">私信</a><a class="concern">关注</a></div> -->
+        <!-- <div class="blogmenu"><a id="sendprivateletter" data-uid="754076" data-nickname="√" data-photos="https://www.yunxi10.com//user/754076/photos/754076.png">私信</a><a class="concern">关注</a></div> -->
       </div>
     </div>
     <div class="mt25">

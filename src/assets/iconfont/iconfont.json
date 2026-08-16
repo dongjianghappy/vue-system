@@ -6,6 +6,349 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "23786049",
+      "name": "weight",
+      "font_class": "weight",
+      "unicode": "e6df",
+      "unicode_decimal": 59103
+    },
+    {
+      "icon_id": "26129459",
+      "name": "target",
+      "font_class": "target",
+      "unicode": "e7fc",
+      "unicode_decimal": 59388
+    },
+    {
+      "icon_id": "4766969",
+      "name": "pushpin",
+      "font_class": "pushpin",
+      "unicode": "e7e3",
+      "unicode_decimal": 59363
+    },
+    {
+      "icon_id": "9839608",
+      "name": "todolist",
+      "font_class": "todolist",
+      "unicode": "e6dd",
+      "unicode_decimal": 59101
+    },
+    {
+      "icon_id": "721978",
+      "name": "eye-open",
+      "font_class": "eye-open",
+      "unicode": "e71b",
+      "unicode_decimal": 59163
+    },
+    {
+      "icon_id": "34025655",
+      "name": "eye-close",
+      "font_class": "eye-close",
+      "unicode": "e7e9",
+      "unicode_decimal": 59369
+    },
+    {
+      "icon_id": "12779504",
+      "name": "password",
+      "font_class": "password",
+      "unicode": "e6dc",
+      "unicode_decimal": 59100
+    },
+    {
+      "icon_id": "4071466",
+      "name": "todo",
+      "font_class": "todo",
+      "unicode": "e6db",
+      "unicode_decimal": 59099
+    },
+    {
+      "icon_id": "13867516",
+      "name": "footprint",
+      "font_class": "zu",
+      "unicode": "e6d9",
+      "unicode_decimal": 59097
+    },
+    {
+      "icon_id": "4682542",
+      "name": "find",
+      "font_class": "find",
+      "unicode": "e6d8",
+      "unicode_decimal": 59096
+    },
+    {
+      "icon_id": "2485540",
+      "name": "add",
+      "font_class": "add1",
+      "unicode": "e6d6",
+      "unicode_decimal": 59094
+    },
+    {
+      "icon_id": "2510085",
+      "name": "error-1",
+      "font_class": "error-1",
+      "unicode": "e767",
+      "unicode_decimal": 59239
+    },
+    {
+      "icon_id": "6646426",
+      "name": "checkin",
+      "font_class": "checkin",
+      "unicode": "e763",
+      "unicode_decimal": 59235
+    },
+    {
+      "icon_id": "975234",
+      "name": "manage",
+      "font_class": "manage",
+      "unicode": "e6d5",
+      "unicode_decimal": 59093
+    },
+    {
+      "icon_id": "4136832",
+      "name": "join",
+      "font_class": "join",
+      "unicode": "e6d3",
+      "unicode_decimal": 59091
+    },
+    {
+      "icon_id": "19304348",
+      "name": "rock_climbing",
+      "font_class": "rock_climbing",
+      "unicode": "e6bf",
+      "unicode_decimal": 59071
+    },
+    {
+      "icon_id": "19757002",
+      "name": "hiking",
+      "font_class": "hiking",
+      "unicode": "e6c0",
+      "unicode_decimal": 59072
+    },
+    {
+      "icon_id": "21091451",
+      "name": "roller_skating",
+      "font_class": "roller_skating",
+      "unicode": "e6c1",
+      "unicode_decimal": 59073
+    },
+    {
+      "icon_id": "25942979",
+      "name": "reading",
+      "font_class": "reading",
+      "unicode": "e725",
+      "unicode_decimal": 59173
+    },
+    {
+      "icon_id": "27472420",
+      "name": "yoga",
+      "font_class": "yoga",
+      "unicode": "e6c2",
+      "unicode_decimal": 59074
+    },
+    {
+      "icon_id": "28810464",
+      "name": "menu-diet",
+      "font_class": "menu-diet",
+      "unicode": "e6c3",
+      "unicode_decimal": 59075
+    },
+    {
+      "icon_id": "29523925",
+      "name": "english-input",
+      "font_class": "english-input",
+      "unicode": "e785",
+      "unicode_decimal": 59269
+    },
+    {
+      "icon_id": "33497424",
+      "name": "drawing",
+      "font_class": "drawing",
+      "unicode": "e6c4",
+      "unicode_decimal": 59076
+    },
+    {
+      "icon_id": "34453317",
+      "name": "writing",
+      "font_class": "writing",
+      "unicode": "e875",
+      "unicode_decimal": 59509
+    },
+    {
+      "icon_id": "34904972",
+      "name": "swimming",
+      "font_class": "swimming",
+      "unicode": "e6cb",
+      "unicode_decimal": 59083
+    },
+    {
+      "icon_id": "35393909",
+      "name": "volleyball",
+      "font_class": "volleyball",
+      "unicode": "f021",
+      "unicode_decimal": 61473
+    },
+    {
+      "icon_id": "35480749",
+      "name": "boiling_water",
+      "font_class": "boiling_water",
+      "unicode": "e6ce",
+      "unicode_decimal": 59086
+    },
+    {
+      "icon_id": "37124820",
+      "name": "workout",
+      "font_class": "workout",
+      "unicode": "e6cf",
+      "unicode_decimal": 59087
+    },
+    {
+      "icon_id": "38690234",
+      "name": "martial_arts",
+      "font_class": "martial_arts",
+      "unicode": "e7bf",
+      "unicode_decimal": 59327
+    },
+    {
+      "icon_id": "38879210",
+      "name": "dance",
+      "font_class": "dance",
+      "unicode": "e6d0",
+      "unicode_decimal": 59088
+    },
+    {
+      "icon_id": "40286781",
+      "name": "skateboarding",
+      "font_class": "skateboarding",
+      "unicode": "e9e5",
+      "unicode_decimal": 59877
+    },
+    {
+      "icon_id": "43245620",
+      "name": "mountaineering",
+      "font_class": "pashan1",
+      "unicode": "e6d2",
+      "unicode_decimal": 59090
+    },
+    {
+      "icon_id": "44063562",
+      "name": "music",
+      "font_class": "music1",
+      "unicode": "ea2b",
+      "unicode_decimal": 59947
+    },
+    {
+      "icon_id": "44771767",
+      "name": "table-tennis",
+      "font_class": "table-tennis",
+      "unicode": "e841",
+      "unicode_decimal": 59457
+    },
+    {
+      "icon_id": "713377",
+      "name": "tv",
+      "font_class": "tv",
+      "unicode": "e6b2",
+      "unicode_decimal": 59058
+    },
+    {
+      "icon_id": "1375504",
+      "name": "running",
+      "font_class": "running",
+      "unicode": "e6b5",
+      "unicode_decimal": 59061
+    },
+    {
+      "icon_id": "1433805",
+      "name": "movie",
+      "font_class": "movie",
+      "unicode": "e6b6",
+      "unicode_decimal": 59062
+    },
+    {
+      "icon_id": "1445423",
+      "name": "tennis",
+      "font_class": "tennis",
+      "unicode": "e8de",
+      "unicode_decimal": 59614
+    },
+    {
+      "icon_id": "5634532",
+      "name": "walking",
+      "font_class": "walking",
+      "unicode": "f150",
+      "unicode_decimal": 61776
+    },
+    {
+      "icon_id": "8535123",
+      "name": "billiards",
+      "font_class": "billiards",
+      "unicode": "e6b8",
+      "unicode_decimal": 59064
+    },
+    {
+      "icon_id": "8588992",
+      "name": "football",
+      "font_class": "football",
+      "unicode": "e771",
+      "unicode_decimal": 59249
+    },
+    {
+      "icon_id": "9737708",
+      "name": "badminton",
+      "font_class": "badminton",
+      "unicode": "e6bb",
+      "unicode_decimal": 59067
+    },
+    {
+      "icon_id": "11348940",
+      "name": "coding",
+      "font_class": "coding",
+      "unicode": "e6bc",
+      "unicode_decimal": 59068
+    },
+    {
+      "icon_id": "12002832",
+      "name": "game",
+      "font_class": "game",
+      "unicode": "ea45",
+      "unicode_decimal": 59973
+    },
+    {
+      "icon_id": "12545177",
+      "name": "study",
+      "font_class": "study",
+      "unicode": "e6bd",
+      "unicode_decimal": 59069
+    },
+    {
+      "icon_id": "15838549",
+      "name": "work",
+      "font_class": "work",
+      "unicode": "e6be",
+      "unicode_decimal": 59070
+    },
+    {
+      "icon_id": "16761309",
+      "name": "jump-rope",
+      "font_class": "jump-rope",
+      "unicode": "f873",
+      "unicode_decimal": 63603
+    },
+    {
+      "icon_id": "18582346",
+      "name": "cycling",
+      "font_class": "cycling",
+      "unicode": "ede3",
+      "unicode_decimal": 60899
+    },
+    {
+      "icon_id": "7239885",
+      "name": "schedule",
+      "font_class": "schedule1",
+      "unicode": "e74f",
+      "unicode_decimal": 59215
+    },
+    {
       "icon_id": "7121234",
       "name": "chat",
       "font_class": "chat",

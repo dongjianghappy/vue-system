@@ -59,7 +59,7 @@
           </li>
           <li style="width: 50px">风格</li>
           <li style="width: 50px">
-            <a href="http://www.yunxi10.com" target="_blank">首页</a>
+            <a href="https://www.yunxi10.com" target="_blank">首页</a>
           </li>
         </ul>
       </div>

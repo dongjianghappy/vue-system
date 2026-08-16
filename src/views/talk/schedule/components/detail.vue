@@ -2,7 +2,7 @@
 <v-button v-model:show="isShow">
   <i class="iconfont" :class="`icon-${action === 'add' ? 'anonymous-iconfont' : 'edit'}`" />{{action === 'edit'? "": "添加日程"}}
 </v-button>
-<v-drawer ref="drawer" v-model:show="isShow" :action="action" :title="action === 'edit' ? '编辑日程' : '新增日程' " :data="data" :render="render" :submit="submit">
+<v-drawer ref="drawer" v-model:show="isShow" :action="action" :title="action === 'edit' ? '编辑日程' : '新增日程' " :data="{...data, coding: data.coding.cate}" :render="render" :submit="submit">
   <template v-slot:content v-if="isShow">
     <ul class="form-wrap-box">
       <li class="li">
@@ -12,6 +12,10 @@
       <li class="li">
         <span class="label">字段</span>
         <input v-model="detail.value" type="text" placeholder="请输入字段" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">标签</span>
+        <v-tag v-model:tags="detail.tag" />
       </li>
       <li class="li">
         <span class="label">所属日程</span>
@@ -34,12 +38,16 @@
       <li class="li">
         <span class="label">预览图</span>
         <div style="overflow: hidden;">
-          <v-upload ref="upload" :data="{id: detail.id, cover: detail.cover,  coding: data.coding}" :dataList="detail.img" uploadtype="schedule" @imgList="image" :style="'width: 135px'" />
+          <v-upload ref="upload" :data="{id: detail.id, cover: detail.cover,  coding: data.coding.cate}" :dataList="detail.img" uploadtype="schedule" @imgList="image" :style="'width: 135px'" />
         </div>
       </li>
       <li class="li">
         <span class="label">描述</span>
         <textarea v-model="detail.description" placeholder="请输描述" class="w-full"></textarea>
+      </li>
+      <li class="li">
+        <span class="label">分类标签</span>
+        <v-select :enums='kindList' v-model:value="detail.kind" :defaultValue="detail.kind = detail.kind ? detail.kind : 'select'" />
       </li>
       <li class="li">
         <span class="label">同步到动态</span>
@@ -59,7 +67,7 @@
         <template v-for="(item, index) in detail.form" :key="index">
           <span class="mr15">{{item.name}}</span>
         </template>
-        <v-choose :data="{coding: 'U0700051'}" v-model:checked="detail.form" @choose="chooseForm" />   
+        <FromList :data="{fid: detail.kind, coding: data.coding.config}" v-model:checked="detail.form" @choose="chooseForm" />   
       </li>  
     </ul>
   </template>
@@ -74,6 +82,7 @@ import {
   watch,
   codings
 } from '@/utils'
+import FromList from './formList.vue'
 
   const props: any = defineProps({
     action: {
@@ -99,17 +108,38 @@ import {
     const drawer: any = ref(null)
     const upload: any = ref(null);
     const detail: any = ref({})
+    const kindList: any = ref([])
     const img: any = ref("")
 
     // 监听
     watch([isShow], async (newValues, prevValues) => {
       if (isShow.value) {
         detail.value = await drawer.value.init()
+        getKindList()
       }
     })
 
     function chooseColor(param: any) {
       detail.value.color = param.value
+    }
+
+    function getKindList(){
+      store.dispatch('common/Fetch', {
+        data: {
+          coding: props.data.coding.kind,
+        }
+      }).then((res) => {
+        kindList.value = [{
+          name: '未分类',
+          value: '0'
+        }]
+         res.result.map((item: any) => {
+          kindList.value.push({
+            name: item.name,
+            value: item.id
+          })
+         })
+      })
     }
 
     function submit(params: any) {
@@ -125,6 +155,8 @@ import {
         id,
         fid,
         name,
+        tag,
+        kind,
         value,
         sort,
         icon,
@@ -139,6 +171,8 @@ import {
       const param: any = {
         fid,
         name,
+        tag: tag ? tag.join(',') : "",
+        kind,
         value,
         icon,
         sort,
@@ -149,7 +183,7 @@ import {
         description,
         sync,
         system,
-        coding: props.data.coding
+        coding: props.data.coding.cate
       }
       if (props.action === 'edit') {
         param.id = id
