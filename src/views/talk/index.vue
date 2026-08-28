@@ -46,6 +46,9 @@
         <span @click="handleClick">日程管理</span>        
       </div>
       <div class="module-head">
+        <span @click="handleTiaozhan">挑战管理</span>        
+      </div>
+      <div class="module-head">
         设置
         <v-switch :data="{ item: {}, field: 'status', coding: 'O0000' }" className="right" :auth="auth" />
       </div>
@@ -130,6 +133,10 @@ import HighQualityUser from '@/components/packages/setting/highQualityUser.vue'
     function handleClick(){
       router.push(`/admin/talk/schedule`)
     }
+
+    function handleTiaozhan(){
+      router.push(`/admin/talk/challenges`)
+    }    
 
     // 初始化
     function init() {

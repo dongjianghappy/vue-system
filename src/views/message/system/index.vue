@@ -24,7 +24,7 @@
         <td><span @click="handleClick(item)">{{item.title}}</span></td>
         <td>{{item.times}}</td>
         <td>{{messageType[item.type]}}</td>
-        <td></td>
+        <td><Detail action="edit" :data="{ id: item.id, coding }" :render="init" :auth="true" /></td>
       </tr>
     </table>
     <v-loading :loading="loading" :dataList="dataList" />

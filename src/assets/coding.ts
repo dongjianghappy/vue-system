@@ -552,7 +552,11 @@ const codings: any = {
       kind: 'U0700047',
       management: 'U0710000',
       target: 'U0710001',
-      motivation: 'U0710002'
+      motivation: 'U0710002',
+      daily_plan: 'U0710003',
+      challenges: 'U0710004',
+      challenges_user: 'U0710005',
+      challenges_checkins: 'U0710006'
     },
     privilege: 'U0700043',
     energy: 'U0700045'

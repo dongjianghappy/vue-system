@@ -1,0 +1,269 @@
+<template>
+  <v-button v-model:show="isShow">
+    <i
+      class="iconfont"
+      :class="`icon-${action === 'add' ? 'anonymous-iconfont' : 'edit'}`"
+    />{{ action === "edit" ? "" : "添加挑战" }}
+  </v-button>
+  <v-drawer
+    ref="drawer"
+    v-model:show="isShow"
+    :action="action"
+    :title="action === 'edit' ? '编辑挑战' : '新增挑战'"
+    :data="{ ...data, coding: data.coding.challenges }"
+    :render="render"
+    :submit="submit"
+  >
+    <template v-slot:content v-if="isShow">
+      <ul class="form-wrap-box">
+        <li class="li">
+          <span class="label">名称</span>
+          <input
+            v-model="detail.name"
+            type="text"
+            placeholder="请输入名称"
+            class="input-sm input-full"
+          />
+        </li>
+        <li class="li">
+          <span class="label">标签</span>
+          <v-tag v-model:tags="detail.tag" />
+        </li>
+        <li class="li">
+          <span class="label">图标</span>
+          <input
+            v-model="detail.icon"
+            type="text"
+            placeholder="请输入图标"
+            class="input-sm input-150"
+          />
+          <input
+            v-model="detail.color"
+            type="text"
+            placeholder="请输入颜色"
+            class="input-sm input-150"
+          />
+        </li>
+        <li class="li">
+          <span class="label">顺序</span>
+          <input
+            v-model="detail.sort"
+            type="text"
+            placeholder="请输入顺序"
+            class="input-sm input-150"
+          />
+        </li>
+        <li class="li">
+          <span class="label">目标天数</span>
+          <input
+            v-model="detail.target_days"
+            type="text"
+            placeholder="例如：7/21/30"
+            class="input-sm input-full"
+          />
+        </li>
+        <li class="li">
+          <span class="label">打卡时间范围</span>
+          <div class="flex">
+            <div style="flex: 1">
+              <input
+                v-model="detail.start_time"
+                type="text"
+                placeholder="例如：06:00"
+                class="input-sm input-150"
+              />
+            </div>
+            <div style="flex: 1">
+              <input
+                v-model="detail.end_time"
+                type="text"
+                placeholder="例如：08:00"
+                class="input-sm input-150"
+              />
+            </div>
+          </div>
+        </li>
+        <li class="li">
+          <span class="label">报名时间范围</span>
+          <div class="flex">
+            <div style="flex: 1">
+              <input
+                v-model="detail.signup_start_time"
+                type="text"
+                placeholder="例如：2026-8-10"
+                class="input-sm input-150"
+              />
+              <v-timepicker :data="detail" attr="signup_start_time" />
+            </div>
+            <div style="flex: 1">
+              <input
+                v-model="detail.signup_end_time"
+                type="text"
+                placeholder="例如：2026-8-25"
+                class="input-sm input-150"
+              />
+              <v-timepicker :data="detail" attr="signup_end_time" />
+            </div>
+          </div>
+        </li>
+        <li class="li">
+          <span class="label">挑战时间范围</span>
+          <div class="flex">
+            <div style="flex: 1">
+              <input
+                v-model="detail.start_date"
+                type="text"
+                placeholder="例如：2026-8-10"
+                class="input-sm input-150"
+              />
+              <v-timepicker :data="detail" attr="start_date" />
+            </div>
+            <div style="flex: 1">
+              <input
+                v-model="detail.end_date"
+                type="text"
+                placeholder="例如：2026-8-25"
+                class="input-sm input-150"
+              />
+              <v-timepicker :data="detail" attr="end_date" />
+            </div>
+          </div>
+        </li>
+        <li class="li">
+          <span class="label">是否显示</span>
+          <v-radiobutton
+            name="status"
+            v-model:checked="detail.status"
+            :enums="[
+              { label: '是', value: '1' },
+              { label: '否', value: '0' },
+            ]"
+          />
+        </li>
+        <li class="li">
+          <span class="label">描述</span>
+          <textarea
+            v-model="detail.description"
+            placeholder="请输描述"
+            class="w-full"
+          ></textarea>
+        </li>
+        <li class="li">
+          <span class="label">预览图</span>
+          <div style="overflow: hidden;">
+            <v-upload ref="upload" :data="{id: detail.id, coding: data.coding.challenges}" :dataList="detail.img" uploadtype="challenges" @imgList="image" :style="'width: 135px'" />
+          </div>
+        </li>
+      </ul>
+    </template>
+  </v-drawer>
+</template>
+
+<script setup lang="ts">
+import { defineProps, ref, useStore, watch, codings } from "@/utils";
+
+const props: any = defineProps({
+  action: {
+    type: String,
+    default: "add",
+  },
+  data: {
+    type: Object,
+    default: () => {
+      return {};
+    },
+  },
+  render: {
+    type: Function,
+    default: () => {
+      return "Default function";
+    },
+  },
+});
+const store: any = useStore();
+const coding: any = codings;
+const isShow: any = ref(false);
+const drawer: any = ref(null);
+const upload: any = ref(null);
+const detail: any = ref({});
+const kindList: any = ref([]);
+const img: any = ref("");
+
+// 监听
+watch([isShow], async (newValues, prevValues) => {
+  if (isShow.value) {
+    detail.value = await drawer.value.init();
+  }
+});
+
+function submit(params: any) {
+  let arr = [];
+  if (detail.value.form) {
+    for (let i = 0; i < detail.value.form.length; i++) {
+      arr.push(detail.value.form[i].id);
+    }
+  }
+
+  const {
+    id,
+    name,
+    tag,
+    description,
+    sort,
+    icon,
+    color,
+    target_days,
+    reward_name,
+    reward_icon,
+    signup_start_time,
+    signup_end_time,
+    start_date,
+    end_date,
+    start_time,
+    end_time,
+    status,
+  } = detail.value;
+
+  const param: any = {
+    name,
+    img: img.value,
+    tag: tag ? tag.join(",") : "",
+    description,
+    sort,
+    icon,
+    color,
+    target_days,
+    reward_name,
+    reward_icon,
+    signup_start_time,
+    signup_end_time,
+    start_date,
+    end_date,
+    start_time,
+    end_time,
+    status,
+    coding: props.data.coding.challenges,
+  };
+  if (props.action === "edit") {
+    param.id = id;
+  }
+
+  store
+    .dispatch("common/Fetch", {
+      api: props.action !== "add" ? "update" : "insert",
+      data: {
+        ...param,
+        form: arr.join(","),
+      },
+    })
+    .then(() => {
+      props.render();
+      isShow.value = false;
+    });
+}
+
+// 监听图片上传
+function image(a: any) {
+  img.value = a;
+}
+</script>

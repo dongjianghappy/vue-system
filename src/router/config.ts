@@ -228,6 +228,8 @@ import Expression from '../views/talk/expression/index.vue'
 import DataDefault from '../views/data/default.vue'
 import DataContribution from '../views/data/contribution/index.vue'
 
+import TalkChallenges from '../views/talk/challenges/index.vue'
+
 import Three from '../views/three/index.vue'
 import ThreeScene from '../views/three/scene/index.vue'
 import ThreeCate from '../views/three/cate/index.vue'
@@ -418,6 +420,7 @@ const arrss: any = {
   CustomAlbum,
   DataDefault,
   DataContribution,
+  TalkChallenges,
   Three,
   ThreeScene,
   ThreeCate,
