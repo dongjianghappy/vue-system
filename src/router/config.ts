@@ -215,6 +215,7 @@ import TalkThemeBackground from '../views/talk/theme/other/index.vue'
 import Mood from '../views/talk/mood/index.vue'
 import TalkSign from '../views/talk/sign/index.vue'
 import TalkSchedule from '../views/talk/schedule/index.vue'
+import TalkCheckin from '../views/talk/checkin/index.vue'
 import TalkFishList from '../views/talk/fish/index.vue'
 import Group from '../views/talk/group/index.vue'
 import Bookmark from '../views/talk/bookmark/index.vue'
@@ -328,6 +329,7 @@ const arrss: any = {
   Mood,
   TalkSign,
   TalkSchedule,
+  TalkCheckin,
   TalkFishList,
   Group,
   Bookmark,

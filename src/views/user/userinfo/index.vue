@@ -4,7 +4,7 @@
     <v-optionsbar title="用户管理">
       <template v-slot:extraright>
         <v-space>
-          <v-search field="uid" placeholder="用户账号查找" :render="render" />
+          <v-search field="uid" placeholder="用户账号查找" :render="init" />
           <!-- <v-condition name="状态" field="status" :defaultValue="{value: '', name: '所有'}" :enums="[{value: '0', name: '正常'}, {value: '1', name: '禁用'}, {value: '2', name: '封号'}]" :render="init" /> -->
           <v-condition name="用户" field="grade" :defaultValue="{value: '', name: '所有'}" :enums="[{value: '0', name: '访客'},{value: '1', name: '普通用户'},{value: '2', name: '高级用户'},{value: '3', name: 'VIP用户'},{value: '4', name: '超级VIP'}]" :render="init" />
           <Recommend />

@@ -1,14 +1,18 @@
 <template>
 <div>
-  <table class="table-striped table-hover col-left-2">
+  <table class="table-striped table-hover col-left-3">
     <tr class="th">
+      <td class="col-md-1">用户</td>
       <td class="col-md-1">名称</td>
-      <td class="col-md-6">描述</td>
+      <td class="col-md-5">描述</td>
       <td class="col-md-1">状态</td>
       <td class="col-md-2">完成状况</td>
       <td class="col-md-2">操作</td>
     </tr>
     <tr v-for="(item, index) in dataList" :key="index" :index="index">
+      <td>
+        {{item.nickname}}
+      </td>
       <td>
         {{item.name}}
       </td>

@@ -646,6 +646,26 @@ export const tabsSchedule = [
 	{
 		name: "用户日程",
 		value: "advertisement2"
+	},
+	{
+		name: "打卡内容",
+		value: "checkin"
+	}
+]
+
+// 签到管理
+export const tabsCheckin = [
+	{
+		name: "系统签到",
+		value: "advertisement1"
+	},
+	{
+		name: "用户签到",
+		value: "advertisement2"
+	},
+	{
+		name: "签到内容",
+		value: "checkin"
 	}
 ]
 

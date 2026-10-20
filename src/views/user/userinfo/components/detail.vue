@@ -20,6 +20,17 @@
         <span class="label">角色管理</span>
         <v-select :enums="gradeList" v-model:value="detail.role" />
       </li>
+      <li class="li">
+        <span class="label">免广告截止时间</span>
+        <input
+          v-model="detail.free_ad_deadline"
+          type="text"
+          placeholder="请选择截止时间"
+          class="input-sm input-150"
+        />
+        <v-timepicker :data="detail" attr="free_ad_deadline" />
+        <span @click="handleClear">清除</span>
+      </li>
     </ul>
   </template>
 </v-drawer>
@@ -69,6 +80,10 @@ import {
       }
     })
 
+    function handleClear() {
+      detail.value.free_ad_deadline = ""
+    }
+
     function init() {
       store.dispatch('common/Fetch', {
         data: {
@@ -98,13 +113,15 @@ import {
         account,
         role,
         grade,
-        status
+        status,
+        free_ad_deadline
       } = detail.value
       const param = {
         uid: account,
         role,
         grade,
-        status
+        status,
+        free_ad_deadline
       }
       store.dispatch('common/Fetch', {
         api: "updateUserInfo",

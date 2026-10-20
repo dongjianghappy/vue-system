@@ -2,7 +2,7 @@
 <v-button v-model:show="isShow">
   <i class="iconfont" :class="`icon-${action === 'add' && 'anonymous-iconfont'}`" />{{action === 'edit'? '编辑': '新增广告'}}
 </v-button>
-<v-drawer ref="drawer" v-model:show="isShow" :action="action" :title="action === 'edit' ? '编辑广告' : '新增广告'" :data="data" :param="detail" :render="render" :submit="submit">
+<v-drawer ref="drawer" v-model:show="isShow" :action="action" :title="action === 'edit' ? '编辑广告' : '新增广告'" :data="{id: data.id, coding: data.coding.list}" :param="detail" :render="render" :submit="submit">
   <template v-slot:content v-if="isShow">
     <ul class="form-wrap-box">
       <li class="li">
@@ -40,6 +40,14 @@
         <span class="label">显示</span>
         <v-radio label="是" name="status" value="1" v-model:checked="detail.status" />
         <v-radio label="否" name="status" value="0" v-model:checked="detail.status" />
+      </li>
+      <li class="li">
+        <span class="label">场景标识</span>
+        <input v-model="detail.scene" type="text" placeholder="请输入场景标识" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">广告单元标识</span>
+        <input v-model="detail.adunit_id" type="text" placeholder="请输入广告单元标识" class="input-sm input-full" />
       </li>
       <li class="li">
         <span class="label">来源</span>

@@ -10,19 +10,35 @@
         <input v-model="detail.name" type="text" placeholder="请输入策略名称" class="input-sm input-full" />
       </li>
       <li class="li">
-        <span class="label">条件</span>
-        <input v-model="detail.award_condition" type="text" placeholder="请输入周期" class="input-sm input-full" />
+        <span class="label">emoji图标</span>
+        <input v-model="detail.icon_emoji" type="text" placeholder="请输入emoji图标" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">条件表达式</span>
+        <input v-model="detail.condition_expression" type="text" placeholder="请输入条件表达式" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">条件说明</span>
+        <input v-model="detail.award_condition" type="text" placeholder="请输入条件说明" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">等级</span>
+        <input v-model="detail.level" type="text" placeholder="请输入等级" class="input-sm input-full" />
+      </li>
+      <li class="li">
+        <span class="label">颜色</span>
+        <input v-model="detail.color" type="text" placeholder="请输入颜色" class="input-sm input-full" />
       </li>
       <li class="li">
         <span class="label">勋章说明</span>
         <textarea v-model="detail.description" placeholder="请输入金币说明" class="w-full"></textarea>
       </li>
-      <li class="li">
+      <!-- <li class="li">
         <span class="label">图标</span>
         <div style="overflow: hidden;">
           <v-upload ref="upload" :data="{id: detail.id, coding: data.coding}" :dataList="detail.img" uploadtype="medal" @imgList="image" maxLength="1" :style="'width: 135px'" />
         </div>
-      </li>
+      </li> -->
     </ul>
   </template>
 </v-drawer>
@@ -62,15 +78,22 @@ import {
         id,
         fid,
         name,
+        icon_emoji,
+        condition_expression,
         award_condition,
+        color,
+        level,
         description
       } = detail.value
 
       const param: any = {
         fid: fid || props.data.fid,
         name,
-        img: img.value,
+        icon_emoji,
+        condition_expression,
         award_condition,
+        color,
+        level,
         description,
         coding: props.data.coding
       }

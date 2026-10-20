@@ -543,6 +543,11 @@ const codings: any = {
     setting: 'U0700028',
     setting_type: 'U0700029',
     verified: 'U0700031',
+    checkin: {
+      list: 'U0710008',
+      content: 'U0710009',
+      cate: 'U0710010'
+    },
     schedule: {
       cate: 'U0700032',
       list: 'U0700033',
@@ -556,7 +561,8 @@ const codings: any = {
       daily_plan: 'U0710003',
       challenges: 'U0710004',
       challenges_user: 'U0710005',
-      challenges_checkins: 'U0710006'
+      challenges_checkins: 'U0710006',
+      challenges_cate: 'U0710007',
     },
     privilege: 'U0700043',
     energy: 'U0700045'

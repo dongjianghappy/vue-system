@@ -40,7 +40,7 @@
         </td>
         <td>{{item.price}}</td>
         <td>
-          <v-switch :data="{ item, field: 'status', coding }" :auth="true" />
+          <v-switch :data="{ item, field: 'status', coding: coding.list }" :auth="true" />
         </td>
         <td>
           <v-space class="relative">

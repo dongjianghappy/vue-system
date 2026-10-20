@@ -972,7 +972,11 @@ const features_api:any =  {
   },  
   systemScheduleList (params: any) {
     return http.request('vue', 'systemScheduleList', 'post', params)
-  },     
+  },  
+  // 获取签到类型
+  checkinCateList (params: any) {
+    return http.request('vue', 'checkinCateList', 'post', params)
+  },       
 }
 
 export default {

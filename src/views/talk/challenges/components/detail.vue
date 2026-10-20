@@ -54,6 +54,10 @@
           />
         </li>
         <li class="li">
+          <span class="label">分类标签</span>
+          <v-select :enums='kindList' v-model:value="detail.fid" :defaultValue="detail.fid = detail.fid ? detail.fid : 'select'" />
+        </li>
+        <li class="li">
           <span class="label">目标天数</span>
           <input
             v-model="detail.target_days"
@@ -149,6 +153,11 @@
           ></textarea>
         </li>
         <li class="li">
+          <span class="label">勋章</span>
+          <span class="mr15">{{detail.medal_name}}</span>
+          <v-choose :data="{item: detail, coding: coding.medal.list, condition: {fid: 6}}" v-model:checked="detail.medal_id" type="radio" @choose="choose" />
+        </li> 
+        <li class="li">
           <span class="label">预览图</span>
           <div style="overflow: hidden;">
             <v-upload ref="upload" :data="{id: detail.id, coding: data.coding.challenges}" :dataList="detail.img" uploadtype="challenges" @imgList="image" :style="'width: 135px'" />
@@ -193,8 +202,36 @@ const img: any = ref("");
 watch([isShow], async (newValues, prevValues) => {
   if (isShow.value) {
     detail.value = await drawer.value.init();
+    getKindList()
   }
 });
+
+function choose(param: any) {
+  const {
+    data
+  } = param
+  detail.value.medal_id = data.id
+  detail.value.medal_name = data.name
+}
+
+function getKindList(){
+  store.dispatch('common/Fetch', {
+    data: {
+      coding: props.data.coding.challenges_cate,
+    }
+  }).then((res) => {
+    kindList.value = [{
+      name: '未分类',
+      value: '0'
+    }]
+      res.result.map((item: any) => {
+      kindList.value.push({
+        name: item.name,
+        value: item.id
+      })
+      })
+  })
+}
 
 function submit(params: any) {
   let arr = [];
@@ -206,6 +243,7 @@ function submit(params: any) {
 
   const {
     id,
+    fid,
     name,
     tag,
     description,
@@ -213,6 +251,7 @@ function submit(params: any) {
     icon,
     color,
     target_days,
+    medal_id,
     reward_name,
     reward_icon,
     signup_start_time,
@@ -221,10 +260,12 @@ function submit(params: any) {
     end_date,
     start_time,
     end_time,
+    system,
     status,
   } = detail.value;
 
   const param: any = {
+    fid,
     name,
     img: img.value,
     tag: tag ? tag.join(",") : "",
@@ -233,6 +274,7 @@ function submit(params: any) {
     icon,
     color,
     target_days,
+    medal_id,
     reward_name,
     reward_icon,
     signup_start_time,
@@ -246,6 +288,8 @@ function submit(params: any) {
   };
   if (props.action === "edit") {
     param.id = id;
+  }else{
+    param.system = 1
   }
 
   store

@@ -4,7 +4,7 @@
     <v-optionsbar title="挑战">
       <template v-slot:extraright>
         <v-space>
-          <Instructions module="partner" />
+          <CateList />
           <Detail :data="{ coding }" :render="init" :auth="auth.checked('add')" />
         </v-space>
       </template>
@@ -13,7 +13,8 @@
   <div class="module-content plr15">
     <table class="table-striped table-hover col-left-1">
       <tr class="th">
-        <td class="col-md-7">名称</td>
+        <td class="col-md-5">名称</td>
+        <td class="col-md-2">勋章</td>
         <td class="col-md-2">开始时间</td>
         <td class="col-md-1">状态</td>
         <td class="col-md-2">操作</td>
@@ -22,9 +23,12 @@
         <td>
           {{item.name}}
         </td>
+        <td>
+          {{item.medal_name}}
+        </td>
         <td>{{item.start_time}}</td>
         <td>
-          <v-switch :data="{ item, field: 'status', coding }" :auth="auth.checked('edit')" />
+          <v-switch :data="{ item, field: 'status', coding: coding.challenges }" :auth="auth.checked('edit')" />
         </td>
         <td>
           <v-space class="relative">
@@ -53,7 +57,7 @@ import {
   useStore,
   codings
 } from '@/utils'
-import Instructions from '../../links/components/instructions.vue'
+import CateList from './components/cate.vue'
 import Detail from './components/detail.vue'
     const {
       proxy
@@ -70,7 +74,7 @@ import Detail from './components/detail.vue'
         data: {
           coding: coding.challenges,
           page: 1,
-          pagesize: 10
+          pagesize: 150
         }
       })
     }

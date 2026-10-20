@@ -68,7 +68,6 @@ export const chooseCate = (param: any, coding: any) => {
 
  // 将urlquery参数转换成对象形式
 export const channels = () => {
-  debugger
   let module: any = ""
   module = window.location.pathname.split("/")[2] || "";
   if(module === 'admin'){

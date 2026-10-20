@@ -20,6 +20,20 @@
         <span class="label">公众号文章</span>
           <textarea placeholder="公众号文章链接" v-model="detail.article_url" class="w-full" style="background: rgb(248, 248, 250);"></textarea>
       </li>
+        <li class="li">
+          <span class="label">展示站点</span>
+          <span class="mr15">{{ detail.website_name || (detail.website && detail.website[0]?.name) }}</span>
+          <v-choose
+            :data="{
+              item: detail,
+              coding: coding.site.list,
+              condition: { status: 1 },
+            }"
+            v-model:checked="detail.website"
+            type="radio"
+            @choose="choose"
+          />
+        </li>
     </ul>
     <div class="edit-article">
       <v-editor v-model:contentsss="detail.content" :data="detail" />
@@ -30,6 +44,7 @@
 
 <script setup lang="ts">
 import {
+  codings,
   defineProps,
   ref,
   watch
@@ -59,6 +74,7 @@ import {
     const isShow: any = ref(false)
     const drawer: any = ref(null)
     const detail: any = ref({})
+    const coding = codings
 
     // 监听
     watch([isShow], async (newValues, prevValues) => {
@@ -66,4 +82,10 @@ import {
         detail.value = await drawer.value.init()
       }
     })
+
+  function choose(param: any) {
+    const { data } = param;
+    detail.value.website = data.id;
+    detail.value.website_name = data.name;
+  }
 </script>

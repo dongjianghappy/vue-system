@@ -57,8 +57,6 @@ import Detail from "./detail.vue"
 
     // 监听
     watch([isShow], async (newValues, prevValues) => {
-      console.log("uuuuuuuuuuuuuu");
-      
       if (isShow.value) {
         dataList.value = []
         init()
@@ -66,14 +64,13 @@ import Detail from "./detail.vue"
     })
 
     function init(param: any = {}) {
-      console.log("ccccccccccc");
-      
       store.dispatch('common/Fetch', {
         data: {
           coding: props.data.coding.cate,
           kind: props.data.fid,
           page: 1,
-          pagesize: 100
+          pagesize: 100,
+          system: 1
         }
       }).then(res => {
         dataList.value = res.result

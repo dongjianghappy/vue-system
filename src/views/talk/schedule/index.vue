@@ -13,6 +13,9 @@
     <template v-slot:content2>
       <List2 :render="init" :data="{ coding }" :dataList="dataList" :tabsIndex='tabsIndex' />
     </template>
+    <template v-slot:content3>
+      <List3 :render="checkinList" :data="{ coding, ...detail }" :tabsIndex='tabsIndex' />
+    </template>
   </v-tabs>
 </div>
 </template>
@@ -31,6 +34,7 @@ import {
 } from '@/assets/const'
 import List from './components/list.vue'
 import List2 from './components/list2.vue'
+import List3 from './checkinList.vue'
 import Detail from './components/detail.vue'
 import Target from './target/index.vue'
 import Motivation from './motivation/index.vue'
@@ -39,6 +43,8 @@ import Setting from './setting/index.vue'
     const route = useRoute();
     const coding: any = codings.user.schedule
     const dataList: any = ref([])
+    const detail: any = ref({})
+    const pagesize: any = 25
     const tabsIndex: any = ref(route.query.type || 0)
 
     // 监听路由
@@ -49,9 +55,37 @@ import Setting from './setting/index.vue'
       }
     })
 
+function checkinList(param: any = {}) {
+  const params: any = {
+    page: 1,
+    pagesize: pagesize
+  }
+
+  Object.assign(params, param)
+
+  store.dispatch('basic/Fetch', {
+    data: {
+      coding: coding.content,
+      ...params
+    }
+  }).then((res) => {
+    console.log("sssssssssssssssssssssss")
+    detail.value = res.result
+  })
+}
+
     // 初始化
     function init() {
-      if(tabsIndex.value === '1'){
+      console.log(tabsIndex.value);
+
+      if(tabsIndex.value === '0'){
+        store.dispatch('common/Fetch', {
+          api: 'systemScheduleList'
+        }).then(res => {
+          dataList.value = res.result
+        })
+      }
+      else if(tabsIndex.value === '1'){
         store.dispatch('common/Fetch', {
           data: {
             coding: coding.cate,
@@ -61,11 +95,7 @@ import Setting from './setting/index.vue'
           dataList.value = res.result
         })
       }else{
-        store.dispatch('common/Fetch', {
-          api: 'systemScheduleList'
-        }).then(res => {
-          dataList.value = res.result
-        })
+        checkinList()
       }
     }
 
