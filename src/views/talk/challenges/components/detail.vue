@@ -32,7 +32,7 @@
         <li class="li">
           <span class="label">图标</span>
           <input
-            v-model="detail.icon"
+            v-model="detail.icon_emoji"
             type="text"
             placeholder="请输入图标"
             class="input-sm input-150"
@@ -54,6 +54,17 @@
           />
         </li>
         <li class="li">
+          <span class="label">挑战类型</span>
+          <v-radiobutton
+            name="status"
+            v-model:checked="detail.type"
+            :enums="[
+              { label: '打卡', value: '0' },
+              { label: '专注', value: '1' },
+            ]"
+          />
+        </li>
+        <li class="li">
           <span class="label">分类标签</span>
           <v-select :enums='kindList' v-model:value="detail.fid" :defaultValue="detail.fid = detail.fid ? detail.fid : 'select'" />
         </li>
@@ -63,6 +74,15 @@
             v-model="detail.target_days"
             type="text"
             placeholder="例如：7/21/30"
+            class="input-sm input-full"
+          />
+        </li>
+        <li class="li" v-if="detail.type == '1'">
+          <span class="label">专注时长(分钟)</span>
+          <input
+            v-model="detail.duration"
+            type="text"
+            placeholder="例如：15"
             class="input-sm input-full"
           />
         </li>
@@ -158,6 +178,10 @@
           <v-choose :data="{item: detail, coding: coding.medal.list, condition: {fid: 6}}" v-model:checked="detail.medal_id" type="radio" @choose="choose" />
         </li> 
         <li class="li">
+          <span class="label">标记</span>
+          <v-radiobutton name="method" v-model:checked="detail.flag" :enums="[{label: '无', value: ''}, {label: '新', value: 'new'}, {label: '热', value: 'hot'}]" />
+        </li> 
+        <li class="li">
           <span class="label">预览图</span>
           <div style="overflow: hidden;">
             <v-upload ref="upload" :data="{id: detail.id, coding: data.coding.challenges}" :dataList="detail.img" uploadtype="challenges" @imgList="image" :style="'width: 135px'" />
@@ -248,8 +272,11 @@ function submit(params: any) {
     tag,
     description,
     sort,
-    icon,
+    icon_emoji,
     color,
+    duration,
+    type,
+    flag,
     target_days,
     medal_id,
     reward_name,
@@ -271,8 +298,11 @@ function submit(params: any) {
     tag: tag ? tag.join(",") : "",
     description,
     sort,
-    icon,
+    icon_emoji,
     color,
+    duration,
+    type,
+    flag,
     target_days,
     medal_id,
     reward_name,

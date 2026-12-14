@@ -31,6 +31,12 @@
         <v-timepicker :data="detail" attr="free_ad_deadline" />
         <span @click="handleClear">清除</span>
       </li>
+      <li class="li">
+        <span class="label">系统消息</span>
+        <span>
+          <Message :data="detail" />
+        </span>
+      </li>
     </ul>
   </template>
 </v-drawer>
@@ -44,6 +50,7 @@ import {
   watch,
 } from '@/utils'
 import SetBan from './setBan.vue'
+import Message from './message.vue'
 import {
   BANNED_TYPE,
 } from '@/assets/enum'

@@ -669,6 +669,22 @@ export const tabsCheckin = [
 	}
 ]
 
+// 专注管理
+export const tabsFocus = [
+	{
+		name: "预设专注",
+		value: "advertisement1"
+	},
+	{
+		name: "用户自定义",
+		value: "advertisement2"
+	},
+	{
+		name: "专注内容",
+		value: "checkin"
+	}
+]
+
 // 用户博客
 export const tabsBlog = [
 	{

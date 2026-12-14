@@ -21,7 +21,7 @@
         <span class="label">
           {{list.name}}
           <i class="iconfont icon-ban cl-red" v-if="list.ban === '1'" />
-          <AddModule :data="{id: list.id, ...data}" action="edit" :index="index" :render="render" v-if="type==='manage'" />
+          <AddModule :data="{id: list.id, ...data}" :dataList="dataList && dataList.filter((data) => data.type === index)" action="edit" :index="index" :render="render" v-if="type==='manage'" />
           <span v-if="type==='manage'">
             <i class="iconfont icon-right" v-if="list.is_default === '1'" @click="handleDefault(list)" />
             <i class="iconfont icon-error" v-else @click="handleDefault(list)" />

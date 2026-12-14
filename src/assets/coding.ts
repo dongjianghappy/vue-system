@@ -548,6 +548,12 @@ const codings: any = {
       content: 'U0710009',
       cate: 'U0710010'
     },
+    focus: {
+      list: 'U0710012',
+      content: 'U0710013',
+      cate: 'U0710014',
+      management: 'U0710015',
+    }, 
     schedule: {
       cate: 'U0700032',
       list: 'U0700033',
@@ -563,6 +569,7 @@ const codings: any = {
       challenges_user: 'U0710005',
       challenges_checkins: 'U0710006',
       challenges_cate: 'U0710007',
+      daily_sign: 'U0710011'
     },
     privilege: 'U0700043',
     energy: 'U0700045'

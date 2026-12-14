@@ -6,8 +6,12 @@
   <template v-slot:content v-if="isShow">
     <ul class="form-wrap-box">
       <li class="li">
+        <span class="label">名称</span>
+        <input type="text" v-model="detail.name" placeholder="请输入名称" class="input-sm input-full" />
+      </li>
+      <li class="li" v-if="action !== 'add'">
         <span class="label">模块</span>
-        <input type="text" v-model="detail.name" placeholder="请输入模块" class="input-sm input-full" />
+        <v-select :enums="enums" v-model:value="detail.fid" :defaultValue="detail.fid = detail.fid ? detail.fid : '1'" />
       </li>
       <li class="li">
         <span class="label">类型</span>
@@ -45,6 +49,7 @@
 
 <script lang="ts">
 import {
+  computed,
   defineComponent,
   ref,
   useStore,
@@ -68,6 +73,10 @@ export default defineComponent({
         return {}
       }
     },
+    dataList: {
+      type: Array,
+      default: []
+    },    
     render: {
       type: Function,
       default: () => {
@@ -80,11 +89,19 @@ export default defineComponent({
     const isShow: any = ref(false)
     const dialog: any = ref(null)
     const detail: any = ref({})
+    const enums: any = ref([])
 
     // 监听
     watch([isShow], async (newValues, prevValues) => {
       if (isShow.value) {
         detail.value = await dialog.value.init()
+        enums.value = []
+        props.dataList.map((item: any) => {
+          enums.value.push({
+            name: item.name,
+            value: item.id
+          })
+        })
       }
     })
 
@@ -117,6 +134,7 @@ export default defineComponent({
 
       if (props.action !== "add") { //  && props.param
         param.id = detail.value.id
+        param.fid = detail.value.fid
       }
 
       store.dispatch('common/Fetch', {
@@ -133,6 +151,7 @@ export default defineComponent({
 
     return {
       isShow,
+      enums,
       detail,
       dialog,
       submit

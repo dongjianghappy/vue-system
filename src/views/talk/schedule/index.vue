@@ -2,6 +2,7 @@
 <div class="bg-white">
   <v-tabs :tabs="tabsSchedule">
     <template v-slot:extra>
+      <DailySign />
       <Motivation />
       <Target />
       <Setting />
@@ -38,6 +39,7 @@ import List3 from './checkinList.vue'
 import Detail from './components/detail.vue'
 import Target from './target/index.vue'
 import Motivation from './motivation/index.vue'
+import DailySign from './dailySign/index.vue'
 import Setting from './setting/index.vue'
     const store = useStore();
     const route = useRoute();

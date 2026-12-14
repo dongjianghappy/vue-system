@@ -685,6 +685,16 @@ export const enumSort = {
   'asc': '递增',
 }
 
+// 消息类型
+export const MESSAGE_TYPE = [
+  {
+    value: '0',
+    name: '打卡总榜',
+    title: '打卡总榜名次',
+    content: '累计打卡 YYY 天，当前总榜第 XXX 名，继续保持，冲击更高名次。'
+  }
+]
+
 const enums = {
   module: MODUDLE,
   textType: TEXT_TYPE,
@@ -713,7 +723,8 @@ const enums = {
   banned_day: BANNED_DAY,
   reason_type: REASON_TYPES,
   serverName: SERVER_NAME,
-  templates: TEMPLATES
+  templates: TEMPLATES,
+  MESSAGE_TYPE
 }
 
 export default enums

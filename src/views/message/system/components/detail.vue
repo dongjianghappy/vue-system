@@ -7,10 +7,7 @@
     <ul class="form-wrap-box">
       <li class="li">
         <span class="label">标题</span>
-        <div style="display: flex;">
-          <div class="w150 mr10"><input v-model="detail.title" type="text" placeholder="请输入伙伴名称" class="input-sm input-full" sty /></div>
-          <div style="flex: 1"><input v-model="detail.url" type="text" placeholder="请输入网址" class="input-sm input-full" /></div>
-        </div>
+        <input v-model="detail.title" type="text" placeholder="请输入伙伴名称" class="input-sm input-full" />
       </li>
       <li class="li">
         <span class="label">类型</span>

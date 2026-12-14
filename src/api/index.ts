@@ -976,7 +976,12 @@ const features_api:any =  {
   // 获取签到类型
   checkinCateList (params: any) {
     return http.request('vue', 'checkinCateList', 'post', params)
-  },       
+  },  
+  
+  // 获取专注列表
+  systemFocusList (params: any) {
+    return http.request('vue', 'systemFocusList', 'post', params)
+  },    
 }
 
 export default {
